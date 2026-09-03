@@ -18,6 +18,17 @@ MODEL_MAPPING = {
     "claude-sonnet-4-6": "claude-sonnet-4-6",
     "gemini-3.1-pro-high": "gemini-3.1-pro-high",
     "gemini-3.1-pro-low": "gemini-3.1-pro-low",
+
+    # Gemini 3.7 Flash family (flagship reasoning model per Antigravity docs)
+    "gemini-3.7-flash": "gemini-3-flash-agent",
+    "gemini-3.7-flash-high": "gemini-3-flash-agent",
+    "gemini-3.7-flash-medium": "gemini-3-flash-agent",
+    "gemini-3.7-flash-low": "gemini-3-flash-agent",
+    # Gemini 3.6 Flash (legacy medium tier)
+    "gemini-3.6-flash": "gemini-3.6-flash-medium",
+    # GPT-OSS 120B (open-weight, Antigravity may not always advertise)
+    "gpt-oss-120b": "gpt-oss-120b-medium",
+    "gpt-oss-120b-medium": "gpt-oss-120b-medium",
 }
 
 class AntigravityProfile(ProviderProfile):
@@ -40,7 +51,7 @@ antigravity = AntigravityProfile(
     env_vars=("ANTIGRAVITY_API_KEY", "ANTIGRAVITY_BASE_URL"),
     base_url="http://127.0.0.1:8999/v1",
     auth_type="api_key",
-    default_aux_model="gemini-3.5-flash",
+    default_aux_model="gemini-3.7-flash",
     fallback_models=tuple(MODEL_MAPPING.keys()),
 )
 
