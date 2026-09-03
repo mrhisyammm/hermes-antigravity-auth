@@ -133,22 +133,36 @@ MODEL_MAPPING = {
     "gemini-3.5-flash": "gemini-3.5-flash-low",
     "gemini-3-flash": "gemini-3-flash",
     
-    # Direct Antigravity mappings
-    "claude-opus-4-6-thinking": "claude-opus-4-6-thinking",
-    "claude-opus-4-6": "claude-opus-4-6-thinking",
-    "claude-sonnet-4-6-thinking": "claude-sonnet-4-6-thinking",
-    "claude-sonnet-4-6": "claude-sonnet-4-6",
-    "gemini-3.1-pro-high": "gemini-3.1-pro-high",
-    "gemini-3.1-pro-low": "gemini-3.1-pro-low",
+    # Direct Antigravity mappings (verified 2026-09-03 against live API)
+    "claude-opus-4-6-thinking": "claude-opus-4-6-thinking",  # the only working opus ID
+    "claude-opus-4-6": "claude-opus-4-6-thinking",         # alias -> thinking variant
+    "claude-sonnet-4-6": "claude-sonnet-4-6",               # only sonnet-4-6 works (no -thinking)
+    # NOTE: claude-sonnet-4-6-thinking -> 404 in live API; non-thinking is the only valid form.
+    "gemini-3.1-pro-low": "gemini-3.1-pro-low",             # only pro-low works
+    # NOTE: gemini-3.1-pro-high returns HTTP 400 (different from 404 — likely a separate
+    # backend requirement; map to low as safe fallback so the user still gets a Pro response).
+    "gemini-3.1-pro-high": "gemini-3.1-pro-low",
+    "gemini-3.1-pro": "gemini-3.1-pro-low",
+    "gemini-3.6-flash": "gemini-3.6-flash-medium",
+    "gemini-3.5-flash": "gemini-3.5-flash-low",
+    "gemini-3.5-flash-low": "gemini-3.5-flash-low",
 
-    # Gemini 3.7 Flash family (flagship reasoning model per Antigravity docs)
+    # Gemini 3.7 Flash family: Antigravity UI advertises 3.7 separately but the live
+    # backend only exposes a single canonical ID. All 3.7 variants map to it.
+    # (3.7 and 3.8 are currently identical on the wire - the UI label is the only
+    # difference; once 3.8 gets its own upstream ID this block can be split.)
     "gemini-3.7-flash": "gemini-3-flash-agent",
     "gemini-3.7-flash-high": "gemini-3-flash-agent",
     "gemini-3.7-flash-medium": "gemini-3-flash-agent",
     "gemini-3.7-flash-low": "gemini-3-flash-agent",
-    # Gemini 3.6 Flash (legacy medium tier)
-    "gemini-3.6-flash": "gemini-3.6-flash-medium",
-    # GPT-OSS 120B (open-weight, Antigravity may not always advertise)
+    # Gemini 3.8 Flash: UI only - the live API does not yet recognize any 3.8 ID
+    # (verified 2026-09-03; all 3.8 candidates returned 404). Until the backend
+    # rolls out 3.8, we serve 3.8 requests from the same agent the 3.7 family uses.
+    "gemini-3.8-flash": "gemini-3-flash-agent",
+    "gemini-3.8-flash-medium": "gemini-3-flash-agent",
+    "gemini-3.8-flash-high": "gemini-3-flash-agent",
+    "gemini-3.8-flash-low": "gemini-3-flash-agent",
+    # GPT-OSS 120B - only -medium variant is recognized upstream
     "gpt-oss-120b": "gpt-oss-120b-medium",
     "gpt-oss-120b-medium": "gpt-oss-120b-medium",
 }
